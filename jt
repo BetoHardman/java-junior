@@ -13,7 +13,7 @@ LOG="$RAIZ/.jt-log/sessao.log"
 # grava tudo que o jt faz, pra dar pra conferir depois.
 # jshell fica de fora porque e interativo.
 case "${1:-}" in
-  sh|jshell|lab|log|ajuda|"") ;;
+  sh|jshell|lab|ex|enunciado|ler|log|ajuda|"") ;;
   *)
     if [ -z "${JT_LOG_ATIVO:-}" ]; then
       export JT_LOG_ATIVO=1
@@ -207,6 +207,17 @@ JAVA
     fi
     ;;
 
+  ex|enunciado|ler)
+    d_en=$(alvo "${2:-}")
+    if [ -f "$d_en/EXERCICIO.md" ]; then
+      amarelo "$(basename "$d_en") — espaco desce, b sobe, q sai."
+      less "$d_en/EXERCICIO.md"
+    else
+      vermelho "$(basename "$d_en") nao tem EXERCICIO.md"
+      exit 1
+    fi
+    ;;
+
   sh|jshell|lab)
     amarelo "jshell — laboratorio. /exit pra sair, /help pra ajuda."
     jshell
@@ -328,6 +339,7 @@ jt — java training
 
   ./jt novo [diaNN]   cria a pasta do dia com Main.java
   ./jt rodar          compila e roda  (tambem: run, r)
+  ./jt ex [diaNN]     abre o enunciado do dia  (tambem: enunciado, ler)
   ./jt lab            abre o jshell   (tambem: sh)
   ./jt teste          confere a saida (tambem: test, t)
   ./jt ok "mensagem"  commita e envia  (tambem: feito, pronto)
